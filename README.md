@@ -25,16 +25,21 @@
 
 - **Zero External Dependencies**: Pure vanilla HTML5, CSS3, and ES6+ JavaScript.
 - **Dual-Mode Theme Engine**: Manual Dark / Light switcher with `localStorage` persistence and automatic OS preference synchronization.
+- **High-Contrast Accessibility Mode**: WCAG AAA compliant high-contrast theme (`data-contrast="high"`) with thick outlines, high-visibility focus indicators, and persistent storage.
 - **Responsive Device Viewport Simulator**: Switch between Desktop (100%), Tablet (768px), and Mobile (375px) live previews in the sandbox.
+- **Layout Architecture Presets Library**: Production presets for Holy Grail (grid areas), Bento 2D Grid, Auto-Fit Cards, Navigation Bar, and Media Object.
+- **Visual Alignment Inspector Overlay**: Interactive dotted alignment grid with live cell track coordinates (`Cell 1..n` / `Item 1..n`).
+- **'Flex or Grid?' Decision Assistant**: Guided 3-question interactive wizard evaluating dimensionality, sizing control, and track spans with instant recommendation and playground auto-application.
+- **Layout Deep-Linking & Web Share API**: Encodes playground parameters into URL hash for bookmarking and deep linking; includes native Web Share API dialog and one-click link copy.
 - **Dynamic Interactive Playground**: Real-time layout switcher with custom gap adjustments, column presets, alignment controls, dynamic node creation, and one-click CSS copy.
 - **Code Export Modal**: Live snippet generator exporting customized layouts into clean HTML, modular CSS, or standalone `.html`/`.css` downloadable files.
 - **Progressive Web App (PWA) with Offline Worker**: Full offline support via `sw.js` service worker cache-first shell loading and `manifest.json`.
 - **Toast Notification Engine**: Non-blocking floating status alerts across user actions and preferences.
-- **Keyboard Shortcuts (Hotkeys)**: Quick navigation keys (`T`, `F`, `G`, `E`, `?`, `Esc`) for enhanced power-user productivity and accessibility.
+- **Keyboard Shortcuts (Hotkeys)**: Quick navigation keys (`T`, `F`, `G`, `E`, `I`, `W`, `S`, `H`, `?`, `Esc`) for enhanced power-user productivity and accessibility.
 - **Scroll Enhancements**: Real-time top scroll reading progress indicator and smooth return-to-top floating button.
 - **Fluid Typography**: Dynamic scaling with CSS `clamp()` expressions across viewports.
 - **Mobile First Navigation**: Smooth off-canvas dropdown menu with keyboard dismissibility (`Esc`).
-- **Accessible (WCAG AA)**: Semantic landmarks, high-contrast outlines, skip-to-content anchor, and ARIA compliant roles.
+- **Accessible (WCAG AAA)**: Semantic landmarks, high-contrast outlines, skip-to-content anchor, and ARIA compliant roles.
 - **Automated CI/CD**: Built-in GitHub Actions workflow for asset verification and deployment to GitHub Pages.
 
 ---
@@ -44,9 +49,13 @@
 | Shortcut | Action | Scope |
 | :---: | :--- | :--- |
 | <kbd>T</kbd> | Toggle between Dark and Light mode | Global |
+| <kbd>H</kbd> | Toggle High-Contrast Accessibility mode (WCAG AAA) | Global |
 | <kbd>F</kbd> | Switch sandbox layout to Flexbox | Global |
 | <kbd>G</kbd> | Switch sandbox layout to CSS Grid | Global |
 | <kbd>E</kbd> | Open Code Export modal | Global |
+| <kbd>I</kbd> | Toggle Visual Alignment Inspector Overlay | Global |
+| <kbd>W</kbd> | Launch 'Flex or Grid?' Decision Assistant Wizard | Global |
+| <kbd>S</kbd> | Share current layout configuration URL | Global |
 | <kbd>?</kbd> | Open / Close Keyboard Shortcuts reference | Global |
 | <kbd>Esc</kbd> | Dismiss open modal dialogs or mobile navigation drawer | Global |
 

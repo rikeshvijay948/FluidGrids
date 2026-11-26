@@ -5,6 +5,15 @@ All notable changes to the **Fluid Grids** project will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-11-26
+
+### Added
+- **Layout Architecture Presets Library**: Built-in production presets for Holy Grail Grid (named grid areas), Bento 2D Grid (asymmetric slots), Auto-Fit Cards (minmax), Navigation Bar (Flexbox), and Media Object (Flexbox).
+- **Visual Alignment Inspector Overlay**: Dotted alignment grid overlay with live track coordinates (`Cell 1..n` / `Item 1..n`), accessible via toolbar button and <kbd>I</kbd> hotkey.
+- **Interactive 'Flex or Grid?' Decision Assistant**: 3-question guided wizard evaluating dimensionality, sizing control, and track spans with instant recommendation and playground auto-application (<kbd>W</kbd>).
+- **Layout Deep-Linking & Web Share API**: Encodes playground parameters into URL hash for bookmarking and deep linking; includes native Web Share API dialog and one-click link copy (<kbd>S</kbd>).
+- **High-Contrast Accessibility Mode**: WCAG AAA high-contrast mode toggle (`data-contrast="high"`) with enhanced borders, high-visibility focus rings, and persistent preference (<kbd>H</kbd>).
+
 ---
 
 ## [1.4.0] - 2026-11-13
