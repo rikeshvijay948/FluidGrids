@@ -393,6 +393,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               <span>Export Code</span>
             </button>
+            <button class="btn btn-sm btn-secondary wizard-btn" id="btnLaunchWizard" title="Launch 'Flex or Grid?' Decision Assistant (Press W)" aria-label="Launch layout decision wizard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Decision Assistant</span>
+            </button>
           </div>
         </div>
       </div>
@@ -529,6 +533,10 @@
             <kbd class="shortcut-key">I</kbd>
           </div>
           <div class="shortcut-row">
+            <span class="shortcut-desc">Launch 'Flex or Grid?' Assistant</span>
+            <kbd class="shortcut-key">W</kbd>
+          </div>
+          <div class="shortcut-row">
             <span class="shortcut-desc">Close Active Modal / Menu</span>
             <kbd class="shortcut-key">Esc</kbd>
           </div>
@@ -537,6 +545,72 @@
             <kbd class="shortcut-key">?</kbd>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flex or Grid Decision Wizard Modal -->
+  <div class="modal-backdrop" id="wizardModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <div>
+          <h3 id="wizardTitle">Flexbox or CSS Grid? Decision Assistant</h3>
+          <p class="modal-subtitle">Answer 3 simple questions to choose the optimal layout engine for your component.</p>
+        </div>
+        <button class="modal-close-btn" id="wizardClose" aria-label="Close decision wizard">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="wizardForm" class="wizard-questions">
+          <div class="wizard-step">
+            <label class="wizard-question-label"><strong>1. Dimensional Flow:</strong> How are your elements arranged?</label>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="w_q1" value="flex" checked>
+                <span><strong>1-Dimensional (Linear)</strong> — A single row, wrapping badges, or vertical stack (e.g. navbar, button groups).</span>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="w_q1" value="grid">
+                <span><strong>2-Dimensional (Matrix)</strong> — Items align across both columns and rows simultaneously (e.g. card matrix, dashboard).</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <label class="wizard-question-label"><strong>2. Sizing Control:</strong> Where should item dimensions originate?</label>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="w_q2" value="flex" checked>
+                <span><strong>Content-Driven</strong> — Elements expand/shrink according to their inner content (content-out).</span>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="w_q2" value="grid">
+                <span><strong>Container-Driven</strong> — The parent container defines strict track slots, elements fill available slots (layout-in).</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-step">
+            <label class="wizard-question-label"><strong>3. Item Spans & Areas:</strong> Do elements need to span tracks?</label>
+            <div class="wizard-options">
+              <label class="wizard-option">
+                <input type="radio" name="w_q3" value="flex" checked>
+                <span><strong>Sequential Flow</strong> — Elements naturally wrap or flow sequentially without custom grid spans.</span>
+              </label>
+              <label class="wizard-option">
+                <input type="radio" name="w_q3" value="grid">
+                <span><strong>Spanned Slots</strong> — Specific elements span multiple columns/rows or utilize named grid template areas (e.g. Bento, Holy Grail).</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-result-box" id="wizardResult">
+            <!-- Dynamic Result Card rendered by script.js -->
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="btnWizardReset" type="button">Reset Answers</button>
+        <button class="btn btn-primary btn-sm" id="btnWizardApply" type="button">Load Recommendation in Playground 🚀</button>
       </div>
     </div>
   </div>

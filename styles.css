@@ -1650,6 +1650,81 @@ button, input {
   max-width: 480px;
 }
 
+.modal-dialog-md {
+  max-width: 580px;
+}
+
+.wizard-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wizard-step {
+  padding: 12px 14px;
+  background-color: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+}
+
+.wizard-question-label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--color-slate-900);
+  margin-bottom: 8px;
+}
+
+.wizard-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wizard-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.825rem;
+  color: var(--color-slate-700);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background-color var(--transition);
+}
+
+.wizard-option:hover {
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.wizard-option input {
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.wizard-result-box {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(37, 99, 235, 0.08);
+  border: 1px solid var(--color-primary);
+  margin-top: 4px;
+}
+
+.wizard-recommendation-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wizard-recommendation-desc {
+  font-size: 0.85rem;
+  color: var(--color-slate-700);
+  line-height: 1.45;
+}
+
 .shortcuts-list {
   display: flex;
   flex-direction: column;

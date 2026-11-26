@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLayoutInspector();
   initCopyCss();
   initExportModal();
+  initDecisionWizard();
   initShortcutsModal();
   initScrollNav();
   initScrollEnhancements();
@@ -609,6 +610,103 @@ function initExportModal() {
   }
 }
 
+/* 7b. Interactive 'Flex or Grid?' Decision Assistant Wizard */
+function initDecisionWizard() {
+  const launchBtn = document.getElementById('btnLaunchWizard');
+  const modal = document.getElementById('wizardModal');
+  const closeBtn = document.getElementById('wizardClose');
+  const resetBtn = document.getElementById('btnWizardReset');
+  const applyBtn = document.getElementById('btnWizardApply');
+  const resultBox = document.getElementById('wizardResult');
+  const form = document.getElementById('wizardForm');
+
+  if (!modal || !resultBox || !form) return;
+
+  let currentRecommendation = 'flex';
+
+  function calculateRecommendation() {
+    const q1 = form.elements['w_q1'] ? form.elements['w_q1'].value : 'flex';
+    const q2 = form.elements['w_q2'] ? form.elements['w_q2'].value : 'flex';
+    const q3 = form.elements['w_q3'] ? form.elements['w_q3'].value : 'flex';
+
+    let gridScore = 0;
+    if (q1 === 'grid') gridScore++;
+    if (q2 === 'grid') gridScore++;
+    if (q3 === 'grid') gridScore++;
+
+    if (gridScore >= 2) {
+      currentRecommendation = 'grid';
+      resultBox.innerHTML = `
+        <div class="wizard-recommendation-title">📐 Recommended Engine: CSS Grid</div>
+        <p class="wizard-recommendation-desc">
+          Your component requires structured 2-dimensional alignment, container-first track control, or multi-slot spanning. CSS Grid is engineered for precise matrix layouts without hacky wrapper divs.
+        </p>
+      `;
+    } else {
+      currentRecommendation = 'flex';
+      resultBox.innerHTML = `
+        <div class="wizard-recommendation-title">⚡ Recommended Engine: CSS Flexbox</div>
+        <p class="wizard-recommendation-desc">
+          Your component operates on 1-dimensional linear flow, content-first sizing, or sequential wrapping. Flexbox excels at dynamic space distribution and element centering.
+        </p>
+      `;
+    }
+  }
+
+  function openWizard() {
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    calculateRecommendation();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeWizard() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (launchBtn) launchBtn.addEventListener('click', openWizard);
+  if (closeBtn) closeBtn.addEventListener('click', closeWizard);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeWizard();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeWizard();
+    }
+  });
+
+  form.addEventListener('change', calculateRecommendation);
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      calculateRecommendation();
+      showToast('Wizard answers reset', '🔄');
+    });
+  }
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      closeWizard();
+      if (currentRecommendation === 'grid') {
+        const gridBtn = document.getElementById('btnGrid');
+        if (gridBtn) gridBtn.click();
+        showToast('Applied CSS Grid recommendation to playground!', '📐');
+      } else {
+        const flexBtn = document.getElementById('btnFlex');
+        if (flexBtn) flexBtn.click();
+        showToast('Applied CSS Flexbox recommendation to playground!', '⚡');
+      }
+    });
+  }
+
+  calculateRecommendation();
+}
+
 /* 7. Keyboard Shortcuts System & Global Hotkeys Navigation */
 function initShortcutsModal() {
   const btnShortcuts = document.getElementById('btnShortcuts');
@@ -690,6 +788,9 @@ function initShortcutsModal() {
     } else if (e.key === 'i' || e.key === 'I') {
       const inspectorBtn = document.getElementById('btnToggleInspector');
       if (inspectorBtn) inspectorBtn.click();
+    } else if (e.key === 'w' || e.key === 'W') {
+      const wizardBtn = document.getElementById('btnLaunchWizard');
+      if (wizardBtn) wizardBtn.click();
     }
   });
 }
