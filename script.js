@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initDemoSwitcher();
   initViewportSimulator();
+  initLayoutInspector();
   initCopyCss();
   initExportModal();
   initShortcutsModal();
@@ -359,6 +360,49 @@ function initViewportSimulator() {
   });
 }
 
+/* 2c. Layout Alignment Inspector Overlay */
+function initLayoutInspector() {
+  const inspectorBtn = document.getElementById('btnToggleInspector');
+  const stage = document.getElementById('demoStage');
+
+  if (!inspectorBtn || !stage) return;
+
+  function updateTrackBadges() {
+    const isGrid = stage.classList.contains('grid-mode');
+    const items = stage.querySelectorAll('.stage-item');
+    items.forEach((item, idx) => {
+      if (isGrid) {
+        item.setAttribute('data-track', `Cell ${idx + 1}`);
+      } else {
+        item.setAttribute('data-track', `Item ${idx + 1}`);
+      }
+    });
+  }
+
+  function toggleInspector() {
+    const isActive = stage.classList.toggle('inspector-active');
+    inspectorBtn.classList.toggle('active', isActive);
+    inspectorBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+    if (isActive) {
+      updateTrackBadges();
+      showToast('Layout Inspector enabled 📐', '🔍');
+    } else {
+      showToast('Layout Inspector disabled', 'ℹ️');
+    }
+  }
+
+  inspectorBtn.addEventListener('click', toggleInspector);
+
+  // Re-calculate track badges when items change or stage updates
+  const observer = new MutationObserver(() => {
+    if (stage.classList.contains('inspector-active')) {
+      updateTrackBadges();
+    }
+  });
+  observer.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
+}
+
 /* 3. Copy CSS to Clipboard */
 function initCopyCss() {
   const btnCopy = document.getElementById('btnCopyCss');
@@ -643,6 +687,9 @@ function initShortcutsModal() {
     } else if (e.key === 'e' || e.key === 'E') {
       const exportBtn = document.getElementById('btnExportCode');
       if (exportBtn) exportBtn.click();
+    } else if (e.key === 'i' || e.key === 'I') {
+      const inspectorBtn = document.getElementById('btnToggleInspector');
+      if (inspectorBtn) inspectorBtn.click();
     }
   });
 }
