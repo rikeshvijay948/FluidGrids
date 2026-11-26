@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewportSimulator();
   initLayoutInspector();
   initCopyCss();
+  initLayoutSharing();
   initExportModal();
   initDecisionWizard();
   initShortcutsModal();
@@ -431,6 +432,104 @@ function initCopyCss() {
   });
 }
 
+/* 3b. Layout Deep-Linking & Web Share API */
+function initLayoutSharing() {
+  const btnShare = document.getElementById('btnShareLayout');
+  const stage = document.getElementById('demoStage');
+  const btnFlex = document.getElementById('btnFlex');
+  const btnGrid = document.getElementById('btnGrid');
+  const gapSelect = document.getElementById('demoGap');
+  const flexAlignSelect = document.getElementById('demoFlexAlign');
+  const gridColsSelect = document.getElementById('demoGridCols');
+  const presetSelect = document.getElementById('demoPreset');
+
+  if (!btnShare || !stage) return;
+
+  function buildHashUrl() {
+    const isGrid = stage.classList.contains('grid-mode');
+    const params = new URLSearchParams();
+    params.set('engine', isGrid ? 'grid' : 'flex');
+    if (gapSelect) params.set('gap', gapSelect.value);
+    if (isGrid && gridColsSelect) {
+      params.set('cols', gridColsSelect.value);
+    } else if (!isGrid && flexAlignSelect) {
+      params.set('align', flexAlignSelect.value);
+    }
+    if (presetSelect && presetSelect.value !== 'custom') {
+      params.set('preset', presetSelect.value);
+    }
+    return '#' + params.toString();
+  }
+
+  function restoreFromHash() {
+    if (!window.location.hash || window.location.hash.length < 2) return;
+    try {
+      const hash = window.location.hash.replace(/^#/, '');
+      const params = new URLSearchParams(hash);
+      const preset = params.get('preset');
+      const engine = params.get('engine');
+      const gap = params.get('gap');
+      const align = params.get('align');
+      const cols = params.get('cols');
+
+      if (preset && presetSelect && preset !== 'custom') {
+        presetSelect.value = preset;
+        presetSelect.dispatchEvent(new Event('change'));
+        showToast(`Loaded shared '${preset}' layout!`, '🔗');
+        return;
+      }
+
+      if (gap && gapSelect) {
+        gapSelect.value = gap;
+      }
+
+      if (engine === 'grid') {
+        if (cols && gridColsSelect) gridColsSelect.value = cols;
+        if (btnGrid) btnGrid.click();
+      } else if (engine === 'flex') {
+        if (align && flexAlignSelect) flexAlignSelect.value = align;
+        if (btnFlex) btnFlex.click();
+      }
+
+      if (gapSelect) gapSelect.dispatchEvent(new Event('change'));
+      showToast('Loaded shared layout from URL! 🔗', '✨');
+    } catch {
+      // Ignore malformed hash
+    }
+  }
+
+  async function handleShare() {
+    const hash = buildHashUrl();
+    const shareUrl = window.location.origin + window.location.pathname + hash;
+    history.replaceState(null, '', hash);
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Fluid Grids - Responsive Layout Architecture',
+          text: 'Check out this interactive CSS Flexbox and Grid layout on Fluid Grids!',
+          url: shareUrl,
+        });
+        showToast('Layout shared successfully!', '🔗');
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('Shareable layout URL copied to clipboard!', '🔗');
+    } catch {
+      showToast('URL updated in address bar', 'ℹ️');
+    }
+  }
+
+  btnShare.addEventListener('click', handleShare);
+
+  restoreFromHash();
+}
+
 /* 4. Active Link Highlight on Scroll */
 function initScrollNav() {
   const sections = document.querySelectorAll('section[id]');
@@ -791,6 +890,9 @@ function initShortcutsModal() {
     } else if (e.key === 'w' || e.key === 'W') {
       const wizardBtn = document.getElementById('btnLaunchWizard');
       if (wizardBtn) wizardBtn.click();
+    } else if (e.key === 's' || e.key === 'S') {
+      const shareBtn = document.getElementById('btnShareLayout');
+      if (shareBtn) shareBtn.click();
     }
   });
 }
