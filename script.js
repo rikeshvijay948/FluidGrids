@@ -147,7 +147,77 @@ function initDemoSwitcher() {
     }
   }
 
-  function setFlexMode() {
+  const presetSelect = document.getElementById('demoPreset');
+  const defaultStageHtml = stage.innerHTML;
+
+  function clearPresetClasses() {
+    stage.classList.remove(
+      'preset-holy-grail',
+      'preset-bento',
+      'preset-navbar',
+      'preset-media'
+    );
+  }
+
+  function applyPreset(presetKey) {
+    clearPresetClasses();
+    if (presetKey === 'holy-grail') {
+      setGridMode(false);
+      stage.classList.add('preset-holy-grail');
+      stage.innerHTML = `
+        <div class="stage-item preset-hg-header"><div class="stage-num">01</div><h4>&lt;header&gt;</h4><p>grid-area: hg-head</p></div>
+        <div class="stage-item preset-hg-nav"><div class="stage-num">02</div><h4>&lt;nav&gt;</h4><p>grid-area: hg-nav</p></div>
+        <div class="stage-item preset-hg-main"><div class="stage-num">03</div><h4>&lt;main&gt; Article</h4><p>grid-area: hg-main</p></div>
+        <div class="stage-item preset-hg-aside"><div class="stage-num">04</div><h4>&lt;aside&gt;</h4><p>grid-area: hg-aside</p></div>
+        <div class="stage-item preset-hg-footer"><div class="stage-num">05</div><h4>&lt;footer&gt;</h4><p>grid-area: hg-foot</p></div>
+      `;
+      cssOutput.textContent = 'display: grid; grid-template-areas: "header header header" "nav main aside" "footer footer footer"; grid-template-columns: 140px 1fr 140px;';
+      showToast('Loaded Holy Grail Grid Preset', '🏛️');
+    } else if (presetKey === 'bento-grid') {
+      setGridMode(false);
+      stage.classList.add('preset-bento');
+      stage.innerHTML = `
+        <div class="stage-item preset-bento-hero"><div class="stage-num">01</div><h4>Hero Bento Feature</h4><p>grid-column: span 2; grid-row: span 2;</p></div>
+        <div class="stage-item"><div class="stage-num">02</div><h4>Live Metrics</h4><p>Analytics cell</p></div>
+        <div class="stage-item"><div class="stage-num">03</div><h4>Activity Feed</h4><p>Real-time stream</p></div>
+        <div class="stage-item preset-bento-banner"><div class="stage-num">04</div><h4>Full Width Bento Banner</h4><p>grid-column: span 3;</p></div>
+      `;
+      cssOutput.textContent = 'display: grid; grid-template-columns: repeat(3, 1fr); /* With span 2 and span 3 cells */';
+      showToast('Loaded Bento 2D Grid Preset', '🍱');
+    } else if (presetKey === 'product-grid') {
+      setGridMode(false);
+      if (gridColsSelect) gridColsSelect.value = 'repeat(auto-fit, minmax(140px, 1fr))';
+      stage.innerHTML = defaultStageHtml;
+      updateStage();
+      showToast('Loaded Auto-Fit Product Cards Preset', '🛍️');
+    } else if (presetKey === 'navbar-flex') {
+      setFlexMode(false);
+      stage.classList.add('preset-navbar');
+      stage.innerHTML = `
+        <div class="stage-item preset-nav-brand"><div class="stage-num">01</div><h4>FluidGrids™</h4><p>flex-shrink: 0</p></div>
+        <div class="stage-item preset-nav-links"><div class="stage-num">02</div><h4>Features · Docs · Pricing</h4><p>flex: 1; center</p></div>
+        <div class="stage-item preset-nav-cta"><div class="stage-num">03</div><h4>Get Started →</h4><p>flex-shrink: 0</p></div>
+      `;
+      cssOutput.textContent = 'display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap;';
+      showToast('Loaded Flexbox Navbar Preset', '🧭');
+    } else if (presetKey === 'media-object') {
+      setFlexMode(false);
+      stage.classList.add('preset-media');
+      stage.innerHTML = `
+        <div class="preset-media-avatar">FG</div>
+        <div class="stage-item preset-media-body"><div class="stage-num">01</div><h4>Media Object Container</h4><p>flex: 1; Dynamic alignment alongside media avatar icon.</p></div>
+      `;
+      cssOutput.textContent = 'display: flex; align-items: flex-start; gap: 18px;';
+      showToast('Loaded Media Object Preset', '🖼️');
+    } else {
+      clearPresetClasses();
+      stage.innerHTML = defaultStageHtml;
+      updateStage();
+      showToast('Restored Custom Playground', '⚙️');
+    }
+  }
+
+  function setFlexMode(resetPreset = true) {
     isGrid = false;
     btnFlex.classList.add('active');
     btnFlex.setAttribute('aria-pressed', 'true');
@@ -157,10 +227,16 @@ function initDemoSwitcher() {
     if (flexAlignWrap) flexAlignWrap.style.display = 'flex';
     if (gridColsWrap) gridColsWrap.style.display = 'none';
 
+    if (resetPreset && presetSelect && presetSelect.value !== 'custom') {
+      presetSelect.value = 'custom';
+      clearPresetClasses();
+      stage.innerHTML = defaultStageHtml;
+    }
+
     updateStage();
   }
 
-  function setGridMode() {
+  function setGridMode(resetPreset = true) {
     isGrid = true;
     btnGrid.classList.add('active');
     btnGrid.setAttribute('aria-pressed', 'true');
@@ -170,15 +246,45 @@ function initDemoSwitcher() {
     if (flexAlignWrap) flexAlignWrap.style.display = 'none';
     if (gridColsWrap) gridColsWrap.style.display = 'flex';
 
+    if (resetPreset && presetSelect && presetSelect.value !== 'custom') {
+      presetSelect.value = 'custom';
+      clearPresetClasses();
+      stage.innerHTML = defaultStageHtml;
+    }
+
     updateStage();
   }
 
-  btnFlex.addEventListener('click', setFlexMode);
-  btnGrid.addEventListener('click', setGridMode);
+  btnFlex.addEventListener('click', () => setFlexMode(true));
+  btnGrid.addEventListener('click', () => setGridMode(true));
 
-  if (gapSelect) gapSelect.addEventListener('change', updateStage);
-  if (flexAlignSelect) flexAlignSelect.addEventListener('change', updateStage);
-  if (gridColsSelect) gridColsSelect.addEventListener('change', updateStage);
+  if (presetSelect) {
+    presetSelect.addEventListener('change', (e) => {
+      applyPreset(e.target.value);
+    });
+  }
+
+  if (gapSelect) gapSelect.addEventListener('change', () => {
+    if (presetSelect && presetSelect.value !== 'custom') {
+      presetSelect.value = 'custom';
+      clearPresetClasses();
+    }
+    updateStage();
+  });
+  if (flexAlignSelect) flexAlignSelect.addEventListener('change', () => {
+    if (presetSelect && presetSelect.value !== 'custom') {
+      presetSelect.value = 'custom';
+      clearPresetClasses();
+    }
+    updateStage();
+  });
+  if (gridColsSelect) gridColsSelect.addEventListener('change', () => {
+    if (presetSelect && presetSelect.value !== 'custom') {
+      presetSelect.value = 'custom';
+      clearPresetClasses();
+    }
+    updateStage();
+  });
 
   // Dynamic Add Item
   if (btnAddItem) {

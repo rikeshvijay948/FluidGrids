@@ -878,6 +878,110 @@ button, input {
   gap: 16px;
 }
 
+/* --------------------------------------------------------------------------
+   Presets Architecture Styles
+   -------------------------------------------------------------------------- */
+.demo-stage.preset-holy-grail {
+  display: grid !important;
+  grid-template-areas:
+    "hg-head hg-head hg-head"
+    "hg-nav hg-main hg-aside"
+    "hg-foot hg-foot hg-foot" !important;
+  grid-template-columns: 140px 1fr 140px !important;
+  grid-template-rows: auto 1fr auto !important;
+  min-height: 280px;
+}
+.preset-hg-header { grid-area: hg-head; }
+.preset-hg-nav { grid-area: hg-nav; }
+.preset-hg-main { grid-area: hg-main; min-height: 120px; }
+.preset-hg-aside { grid-area: hg-aside; }
+.preset-hg-footer { grid-area: hg-foot; }
+
+.demo-stage.preset-bento {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: auto auto !important;
+}
+.preset-bento-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 180px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(99, 102, 241, 0.08)) !important;
+  border-color: var(--color-primary) !important;
+}
+.preset-bento-banner {
+  grid-column: span 3;
+}
+
+.demo-stage.preset-navbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+.preset-nav-brand {
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.preset-nav-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.preset-nav-cta {
+  flex-shrink: 0;
+}
+
+.demo-stage.preset-media {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 18px !important;
+}
+.preset-media-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.preset-media-body {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .demo-stage.preset-holy-grail {
+    grid-template-areas:
+      "hg-head"
+      "hg-nav"
+      "hg-main"
+      "hg-aside"
+      "hg-foot" !important;
+    grid-template-columns: 1fr !important;
+  }
+  .preset-bento-hero {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+  .preset-bento-banner {
+    grid-column: span 1 !important;
+  }
+  .demo-stage.preset-bento {
+    grid-template-columns: 1fr !important;
+  }
+  .demo-stage.preset-navbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+}
+
 .demo-info {
   display: flex;
   align-items: center;
