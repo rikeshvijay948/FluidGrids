@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initHighContrastToggle();
   initMobileNav();
   initDemoSwitcher();
   initViewportSimulator();
@@ -75,6 +76,31 @@ function initThemeToggle() {
       document.documentElement.removeAttribute('data-theme');
     }
   });
+}
+
+/* 0b. High-Contrast Accessibility Mode Toggle */
+function initHighContrastToggle() {
+  const contrastBtn = document.getElementById('btnHighContrast');
+  const savedContrast = localStorage.getItem('fluid-contrast');
+
+  if (savedContrast === 'high') {
+    document.documentElement.setAttribute('data-contrast', 'high');
+  }
+
+  if (contrastBtn) {
+    contrastBtn.addEventListener('click', () => {
+      const isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
+      if (isHigh) {
+        document.documentElement.removeAttribute('data-contrast');
+        localStorage.removeItem('fluid-contrast');
+        showToast('Standard Contrast restored', '👁️');
+      } else {
+        document.documentElement.setAttribute('data-contrast', 'high');
+        localStorage.setItem('fluid-contrast', 'high');
+        showToast('High Contrast Mode enabled (WCAG AAA)', '👁️');
+      }
+    });
+  }
 }
 
 /* 1. Mobile Navigation Toggle & Keyboard Accessibility */
@@ -893,6 +919,9 @@ function initShortcutsModal() {
     } else if (e.key === 's' || e.key === 'S') {
       const shareBtn = document.getElementById('btnShareLayout');
       if (shareBtn) shareBtn.click();
+    } else if (e.key === 'h' || e.key === 'H') {
+      const contrastBtn = document.getElementById('btnHighContrast');
+      if (contrastBtn) contrastBtn.click();
     }
   });
 }
