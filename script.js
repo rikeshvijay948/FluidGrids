@@ -354,7 +354,7 @@ function initDemoSwitcher() {
 
 /* 2b. Device Viewport Simulation Controls */
 function initViewportSimulator() {
-  const viewportBtns = document.querySelectorAll('.viewport-btn');
+  const viewportBtns = document.querySelectorAll('.viewport-btn[data-viewport]');
   const stage = document.getElementById('demoStage');
   const indicator = document.getElementById('viewportIndicator');
 

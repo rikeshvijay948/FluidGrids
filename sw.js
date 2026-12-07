@@ -3,7 +3,7 @@
  * Cache-first offline capability for PWA
  */
 
-const CACHE_NAME = 'fluid-grids-v1.4.0';
+const CACHE_NAME = 'fluid-grids-v1.5.1';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
