@@ -5,6 +5,19 @@ All notable changes to the **Fluid Grids** project will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-07
+
+### Added
+- **Reset Playground Control**: Added `#btnResetPlayground` button to restore default cards, gap, Flexbox alignment, Desktop viewport framing, inspector state, and clear URL hash state with toast feedback.
+
+### Fixed
+- **Viewport Simulator Selector Scoping**: Scoped `.viewport-btn[data-viewport]` in `initViewportSimulator()` so toggling the Layout Inspector Overlay no longer resets simulated tablet/mobile framing.
+- **Browser Modifier Shortcut Guard**: Ignored single-letter playground hotkeys when `Ctrl`, `Meta`, or `Alt` modifiers are held so browser shortcuts (`Ctrl+F`, `Ctrl+T`, `Ctrl+S`) continue working normally.
+- **High-Contrast `aria-pressed` Sync**: Synced `aria-pressed` state on `#btnHighContrast` both on load from `localStorage` and on toggle.
+- **PWA Cache Refresh**: Bumped service worker `CACHE_NAME` to `fluid-grids-v1.5.1`.
+
+---
+
 ## [1.5.0] - 2026-11-26
 
 ### Added
