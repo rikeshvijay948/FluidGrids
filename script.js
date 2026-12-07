@@ -85,6 +85,7 @@ function initHighContrastToggle() {
 
   if (savedContrast === 'high') {
     document.documentElement.setAttribute('data-contrast', 'high');
+    if (contrastBtn) contrastBtn.setAttribute('aria-pressed', 'true');
   }
 
   if (contrastBtn) {
@@ -93,10 +94,12 @@ function initHighContrastToggle() {
       if (isHigh) {
         document.documentElement.removeAttribute('data-contrast');
         localStorage.removeItem('fluid-contrast');
+        contrastBtn.setAttribute('aria-pressed', 'false');
         showToast('Standard Contrast restored', '👁️');
       } else {
         document.documentElement.setAttribute('data-contrast', 'high');
         localStorage.setItem('fluid-contrast', 'high');
+        contrastBtn.setAttribute('aria-pressed', 'true');
         showToast('High Contrast Mode enabled (WCAG AAA)', '👁️');
       }
     });
@@ -892,8 +895,8 @@ function initShortcutsModal() {
       return;
     }
 
-    // Ignore other single-key shortcuts while typing in form inputs
-    if (isTyping) return;
+    // Ignore single-key shortcuts while typing or when browser modifier keys are held
+    if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === '?' || (e.shiftKey && e.key === '/')) {
       e.preventDefault();
