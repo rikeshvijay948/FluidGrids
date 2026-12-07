@@ -149,6 +149,7 @@ function initDemoSwitcher() {
   const gridColsWrap = document.getElementById('gridColsWrap');
   const btnAddItem = document.getElementById('btnAddItem');
   const btnRemoveItem = document.getElementById('btnRemoveItem');
+  const btnResetPlayground = document.getElementById('btnResetPlayground');
 
   if (!btnFlex || !btnGrid || !stage || !cssOutput) return;
 
@@ -348,6 +349,43 @@ function initDemoSwitcher() {
       } else {
         showToast('Minimum 2 cards required', 'ℹ️');
       }
+    });
+  }
+
+  // Reset Playground to Default Configuration
+  if (btnResetPlayground) {
+    btnResetPlayground.addEventListener('click', () => {
+      if (gapSelect) gapSelect.value = '16px';
+      if (flexAlignSelect) flexAlignSelect.value = 'space-between';
+      if (gridColsSelect) gridColsSelect.value = 'repeat(3, 1fr)';
+      if (presetSelect) presetSelect.value = 'custom';
+
+      clearPresetClasses();
+      stage.innerHTML = defaultStageHtml;
+      stage.classList.remove('viewport-tablet', 'viewport-mobile', 'inspector-active');
+
+      document.querySelectorAll('.viewport-btn[data-viewport]').forEach(btn => {
+        const isDesktop = btn.dataset.viewport === 'desktop';
+        btn.classList.toggle('active', isDesktop);
+        btn.setAttribute('aria-pressed', isDesktop ? 'true' : 'false');
+      });
+
+      const indicator = document.getElementById('viewportIndicator');
+      if (indicator) indicator.textContent = 'Width: 100% (Fluid)';
+
+      const inspectorBtn = document.getElementById('btnToggleInspector');
+      if (inspectorBtn) {
+        inspectorBtn.classList.remove('active');
+        inspectorBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      setFlexMode(false);
+
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      showToast('Playground reset to defaults', '🔄');
     });
   }
 
