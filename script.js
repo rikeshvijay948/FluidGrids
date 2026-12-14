@@ -667,6 +667,56 @@ function initSubscribeForm() {
   }
 }
 
+/**
+ * Shared accessible modal controller handling open/close state,
+ * Escape and backdrop dismissal, and focus restoration.
+ */
+function createModalController(modal, closeBtn, onOpen) {
+  let previousFocus = null;
+
+  function open() {
+    previousFocus = document.activeElement;
+    if (typeof onOpen === 'function') onOpen();
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function close() {
+    if (!modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (previousFocus && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
+    }
+    previousFocus = null;
+  }
+
+  function toggle() {
+    if (modal.classList.contains('active')) {
+      close();
+    } else {
+      open();
+    }
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', close);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      close();
+    }
+  });
+
+  return { open, close, toggle };
+}
+
 /* 7. Interactive Code Export Modal */
 function initExportModal() {
   const exportBtn = document.getElementById('btnExportCode');
@@ -715,31 +765,8 @@ function initExportModal() {
     }
   }
 
-  function openModal() {
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    generateCode();
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  exportBtn.addEventListener('click', openModal);
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
-    }
-  });
+  const exportModalCtrl = createModalController(modal, modalClose, generateCode);
+  exportBtn.addEventListener('click', exportModalCtrl.open);
 
   modalTabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -825,31 +852,8 @@ function initDecisionWizard() {
     }
   }
 
-  function openWizard() {
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    calculateRecommendation();
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeWizard() {
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  if (launchBtn) launchBtn.addEventListener('click', openWizard);
-  if (closeBtn) closeBtn.addEventListener('click', closeWizard);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeWizard();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeWizard();
-    }
-  });
+  const wizardModalCtrl = createModalController(modal, closeBtn, calculateRecommendation);
+  if (launchBtn) launchBtn.addEventListener('click', wizardModalCtrl.open);
 
   form.addEventListener('change', calculateRecommendation);
 
@@ -863,7 +867,7 @@ function initDecisionWizard() {
 
   if (applyBtn) {
     applyBtn.addEventListener('click', () => {
-      closeWizard();
+      wizardModalCtrl.close();
       if (currentRecommendation === 'grid') {
         const gridBtn = document.getElementById('btnGrid');
         if (gridBtn) gridBtn.click();
@@ -887,39 +891,11 @@ function initShortcutsModal() {
 
   if (!modal) return;
 
-  function openShortcuts() {
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeShortcuts() {
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  function toggleShortcuts() {
-    if (modal.classList.contains('active')) {
-      closeShortcuts();
-    } else {
-      openShortcuts();
-    }
-  }
+  const shortcutsModalCtrl = createModalController(modal, closeBtn);
 
   if (btnShortcuts) {
-    btnShortcuts.addEventListener('click', toggleShortcuts);
+    btnShortcuts.addEventListener('click', shortcutsModalCtrl.toggle);
   }
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeShortcuts);
-  }
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeShortcuts();
-    }
-  });
 
   // Global Hotkey Navigation Listener
   document.addEventListener('keydown', (e) => {
@@ -931,20 +907,12 @@ function initShortcutsModal() {
       activeEl.isContentEditable
     );
 
-    // Escape always closes shortcuts modal if open
-    if (e.key === 'Escape') {
-      if (modal.classList.contains('active')) {
-        closeShortcuts();
-      }
-      return;
-    }
-
     // Ignore single-key shortcuts while typing or when browser modifier keys are held
-    if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isTyping || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Escape') return;
 
     if (e.key === '?' || (e.shiftKey && e.key === '/')) {
       e.preventDefault();
-      toggleShortcuts();
+      shortcutsModalCtrl.toggle();
     } else if (e.key === 't' || e.key === 'T') {
       const themeBtn = document.getElementById('themeToggle');
       if (themeBtn) themeBtn.click();
