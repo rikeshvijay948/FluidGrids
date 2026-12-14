@@ -5,6 +5,19 @@ All notable changes to the **Fluid Grids** project will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.2] - 2026-12-14
+
+### Added
+- **Accessible Modal Focus Management**: Extracted `createModalController()` in `script.js` to unify open/close behavior, move keyboard focus to the modal close button on open, and restore focus to the triggering element on close.
+
+### Fixed
+- **Dark Mode Code Surfaces & Contrast**: Preserved `--color-dark` (`#0f172a`) backgrounds on `.preview-card` and `.modal-code`, and kept crisp `#ffffff` foreground text on `.btn-primary`, `.cta-banner`, and `.back-to-top` across Dark Mode.
+- **Missing `--color-slate-300` Token**: Added `--color-slate-300` across light, dark, and high-contrast themes so `.shortcut-key` borders render consistently.
+- **Export Download Label & MIME Type**: Updated `#btnDownloadTemplate` label (`Download .css` vs `Download .html`) and `Blob` MIME type (`text/css` vs `text/html`) dynamically when switching export modal tabs.
+- **PWA Cache Refresh**: Bumped service worker `CACHE_NAME` to `fluid-grids-v1.5.2`.
+
+---
+
 ## [1.5.1] - 2026-12-07
 
 ### Added
