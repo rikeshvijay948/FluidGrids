@@ -676,6 +676,7 @@ function initExportModal() {
   const modalTabs = document.querySelectorAll('.modal-tab');
   const copySnippetBtn = document.getElementById('btnCopySnippet');
   const downloadBtn = document.getElementById('btnDownloadTemplate');
+  const downloadBtnText = document.getElementById('downloadBtnText');
   const stage = document.getElementById('demoStage');
   const cssOutput = document.getElementById('cssOutput');
 
@@ -707,6 +708,10 @@ function initExportModal() {
       modalCode.textContent = cssOnly;
     } else {
       modalCode.textContent = boilerplate;
+    }
+
+    if (downloadBtnText) {
+      downloadBtnText.textContent = activeTab === 'css' ? 'Download .css' : 'Download .html';
     }
   }
 
@@ -762,7 +767,8 @@ function initExportModal() {
 
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
-      const blob = new Blob([modalCode.textContent], { type: 'text/html' });
+      const mimeType = activeTab === 'css' ? 'text/css' : 'text/html';
+      const blob = new Blob([modalCode.textContent], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
